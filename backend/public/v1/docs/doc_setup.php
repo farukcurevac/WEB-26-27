@@ -10,6 +10,15 @@ use OpenApi\Annotations as OA;
  *     @OA\Contact(name="KICKS & CO. Team", email="support@kicksco.ba")
  * )
  * @OA\Server(url=API_BASE_URL, description="This server")
+ * @OA\SecurityScheme(
+ *     securityScheme="bearerAuth",
+ *     type="http",
+ *     scheme="bearer",
+ *     bearerFormat="JWT"
+ * )
+ * @OA\OpenApi(
+ *     security={{"bearerAuth": {}}}
+ * )
  *
  * @OA\Schema(
  *     schema="Error",
@@ -20,6 +29,17 @@ use OpenApi\Annotations as OA;
  * @OA\Schema(
  *     schema="Message",
  *     @OA\Property(property="message", type="string", example="Resource deleted.")
+ * )
+ * @OA\Schema(
+ *     schema="LoginInput",
+ *     required={"email", "password"},
+ *     @OA\Property(property="email", type="string", example="faruk@example.com"),
+ *     @OA\Property(property="password", type="string", example="Secret123")
+ * )
+ * @OA\Schema(
+ *     schema="AuthResponse",
+ *     @OA\Property(property="user", ref="#/components/schemas/User"),
+ *     @OA\Property(property="token", type="string", example="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...")
  * )
  * @OA\Schema(
  *     schema="BrandInput",
@@ -84,15 +104,14 @@ use OpenApi\Annotations as OA;
  *     @OA\Property(property="first_name", type="string", example="Faruk"),
  *     @OA\Property(property="last_name", type="string", example="Curevac"),
  *     @OA\Property(property="email", type="string", example="faruk@example.com"),
- *     @OA\Property(property="role", type="string", example="customer"),
+ *     @OA\Property(property="role", type="string", example="admin"),
  *     @OA\Property(property="created_at", type="string", format="date-time")
  * )
  * @OA\Schema(
  *     schema="CartItemInput",
- *     required={"user_id", "product_id", "size", "quantity"},
+ *     required={"user_id", "product_id", "quantity"},
  *     @OA\Property(property="user_id", type="integer", example=1),
  *     @OA\Property(property="product_id", type="integer", example=1),
- *     @OA\Property(property="size", type="string", example="42"),
  *     @OA\Property(property="quantity", type="integer", example=1)
  * )
  * @OA\Schema(
@@ -126,16 +145,15 @@ use OpenApi\Annotations as OA;
  * )
  * @OA\Schema(
  *     schema="CheckoutInput",
- *     required={"user_id", "shipping_address"},
+ *     required={"shipping_address"},
  *     @OA\Property(property="user_id", type="integer", example=1),
  *     @OA\Property(property="shipping_address", type="string", example="Zmaja od Bosne 8, Sarajevo")
  * )
  * @OA\Schema(
  *     schema="OrderItemInput",
- *     required={"order_id", "product_id", "size", "quantity", "unit_price"},
+ *     required={"order_id", "product_id", "quantity", "unit_price"},
  *     @OA\Property(property="order_id", type="integer", example=1),
  *     @OA\Property(property="product_id", type="integer", example=1),
- *     @OA\Property(property="size", type="string", example="42"),
  *     @OA\Property(property="quantity", type="integer", example=1),
  *     @OA\Property(property="unit_price", type="number", format="float", example=329.00)
  * )
@@ -148,9 +166,9 @@ use OpenApi\Annotations as OA;
  * )
  * @OA\Schema(
  *     schema="PaymentInput",
- *     required={"order_id", "payment_method", "amount"},
+ *     required={"order_id", "method", "amount"},
  *     @OA\Property(property="order_id", type="integer", example=1),
- *     @OA\Property(property="payment_method", type="string", example="card"),
+ *     @OA\Property(property="method", type="string", example="credit_card"),
  *     @OA\Property(property="amount", type="number", format="float", example=329.00),
  *     @OA\Property(property="status", type="string", example="completed")
  * )

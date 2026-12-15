@@ -3,41 +3,35 @@
         <div class="text-center mb-5">
             <h1 class="fw-bold display-5 mb-2">BRENDOVI</h1>
             <p class="text-light opacity-75">
-                Istražite ponudu vodećih svjetskih brandova sportske i street obuće.
+                Odaberite brend da istražite kompletnu ponudu po kategorijama.
             </p>
         </div>
 
-        <div class="brands-grid">
-            <a href="#" class="brand-card" title="Nike">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/nike.svg" alt="Nike" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="Adidas">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/adidas.svg" alt="Adidas" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="New Balance">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/newbalance.svg" alt="New Balance" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="Puma">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/puma.svg" alt="Puma" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="Jordan">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/jordan.svg" alt="Jordan" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="Reebok">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/reebok.svg" alt="Reebok" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="Under Armour">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/underarmour.svg" alt="Under Armour" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="Fila">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/fila.svg" alt="Fila" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="The North Face">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/thenorthface.svg" alt="The North Face" class="brand-logo-img">
-            </a>
-            <a href="#" class="brand-card" title="Umbro">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/umbro.svg" alt="Umbro" class="brand-logo-img">
-            </a>
+        <!-- Dinamička mreža brendova iz baze -->
+        <div class="brands-grid mb-5" id="brands-list-grid">
+            <div class="text-center py-4 text-muted w-100">
+                <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+            </div>
+        </div>
+
+        <!-- Sekcija sa filterom kategorija i proizvodima odabranog brenda -->
+        <div id="brand-catalog-section" class="d-none pt-4 border-top border-secondary border-opacity-25">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <span class="text-uppercase text-danger fw-bold small">Katalog brenda</span>
+                    <h2 class="mb-0" id="selected-brand-title">Proizvodi</h2>
+                </div>
+
+                <!-- Dugmad za filtriranje po kategorijama -->
+                <div class="d-flex flex-wrap gap-2" id="brand-categories-filter">
+                    <!-- Dinamički se puni iz baze (GET /categories) -->
+                </div>
+            </div>
+
+            <!-- Lista proizvoda za odabrani brend + kategoriju -->
+            <div class="row g-4" id="brand-products-grid">
+                <!-- Dinamički se puni iz baze (GET /products?brand_id=...&category_id=...) -->
+            </div>
         </div>
     </div>
 </section>

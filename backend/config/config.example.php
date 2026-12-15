@@ -17,5 +17,11 @@ public static function EXTERNAL_API_URL() {
     public static function EXTERNAL_API_KEY() {
         return Config::get_env("EXTERNAL_API_KEY", "your_api_key_here");
     }
+    public static function JWT_SECRET() {
+        return self::get_env("JWT_SECRET", "your_jwt_secret_key_here");
+    }
+    public static function JWT_EXPIRATION() {
+        return self::get_env("JWT_EXPIRATION", 60 * 60 * 24); // 24 hours
+    }
 
 }

@@ -17,11 +17,24 @@ class PaymentService extends BaseService
         $this->order_dao = $order_dao ?? new OrderDao();
     }
 
-    public function get_payment_by_order($order_id)
+    public function get_by_id_for_user($id, $current_user = null)
     {
-        if (!$this->order_dao->get_by_id($order_id)) {
+        $payment = $this->get_by_id($id);
+        $order = $this->order_dao->get_by_id($payment['order_id']);
+        if ($order) {
+            $this->check_owner($order, $current_user);
+        }
+        return $payment;
+    }
+
+    public function get_payment_by_order($order_id, $current_user = null)
+    {
+        $order = $this->order_dao->get_by_id($order_id);
+        if (!$order) {
             throw new NotFoundException("Order not found.");
         }
+        $this->check_owner($order, $current_user);
+
         $payment = $this->dao->get_payment_by_order($order_id);
         if (!$payment) {
             throw new NotFoundException("Payment for this order not found.");
@@ -29,9 +42,21 @@ class PaymentService extends BaseService
         return $payment;
     }
 
-    public function add($payment)
+    public function add($payment, $current_user = null)
     {
-        $payment['status'] = $payment['status'] ?? 'completed';
+        if (isset($payment['order_id'])) {
+            $order = $this->order_dao->get_by_id($payment['order_id']);
+            if ($order && $current_user !== null) {
+                $this->check_owner($order, $current_user);
+            }
+        }
+
+        if ($current_user !== null && ($current_user['role'] ?? null) !== Roles::ADMIN) {
+            $payment['status'] = 'completed';
+        } else {
+            $payment['status'] = $payment['status'] ?? 'completed';
+        }
+
         $payment = $this->empty_to_null($payment, ['transaction_reference']);
         return parent::add($payment);
     }

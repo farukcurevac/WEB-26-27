@@ -61,4 +61,15 @@ class ProductService extends BaseService
             throw new ValidationException("Selected category does not exist.");
         }
     }
+
+    public function get_filtered($brand_id = null, $category_id = null)
+    {
+        if (!empty($brand_id) && !$this->brand_dao->get_by_id($brand_id)) {
+            throw new NotFoundException("Brand not found.");
+        }
+        if (!empty($category_id) && !$this->category_dao->get_by_id($category_id)) {
+            throw new NotFoundException("Category not found.");
+        }
+        return $this->dao->get_filtered($brand_id, $category_id);
+    }
 }
