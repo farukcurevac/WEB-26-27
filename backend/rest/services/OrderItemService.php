@@ -30,7 +30,7 @@ class OrderItemService extends BaseService
         Validator::required($item, ['order_id', 'product_id', 'quantity', 'unit_price']);
         Validator::integer($item['order_id'], 'order_id', 1);
         Validator::integer($item['product_id'], 'product_id', 1);
-        Validator::integer($item['quantity'], 'quantity', 1);
+        Validator::integer($item['quantity'], 'quantity', 1, 100);
         Validator::numeric($item['unit_price'], 'unit_price', 0.01);
 
         if (!$this->order_dao->get_by_id($item['order_id'])) {

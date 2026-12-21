@@ -16,7 +16,16 @@ class CartItemDao extends BaseDao {
         );
     }
 
-  
+    public function get_by_user_and_product($user_id, $product_id) {
+        $rows = $this->query(
+            "SELECT * FROM cart_items WHERE user_id = :user_id AND product_id = :product_id LIMIT 1",
+            [
+                'user_id' => $user_id,
+                'product_id' => $product_id
+            ]
+        );
+        return $rows ? $rows[0] : null;
+    }
 
     public function clear_user_cart($user_id) {
         return $this->execute("DELETE FROM cart_items WHERE user_id = :user_id", ['user_id' => $user_id]);

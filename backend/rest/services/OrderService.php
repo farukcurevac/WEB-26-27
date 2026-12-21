@@ -22,17 +22,40 @@ class OrderService extends BaseService
         $this->order_item_dao = $order_item_dao ?? new OrderItemDao();
     }
 
-    public function get_orders_by_user($user_id)
+    public function get_for_user($current_user, $user_id = null)
     {
+        if ($current_user !== null && ($current_user['role'] ?? null) !== Roles::ADMIN) {
+            return $this->get_orders_by_user($current_user['id']);
+        }
+        return $user_id ? $this->get_orders_by_user($user_id) : $this->get_all();
+    }
+
+    public function get_orders_by_user($user_id, $current_user = null)
+    {
+        if ($current_user !== null && ($current_user['role'] ?? null) !== Roles::ADMIN && (int) $user_id !== (int) $current_user['id']) {
+            throw new ForbiddenException("You can only access your own orders.");
+        }
         if (!$this->user_dao->get_by_id($user_id)) {
             throw new NotFoundException("User not found.");
         }
         return $this->dao->get_orders_by_user($user_id);
     }
 
-    public function add($order)
+    public function get_by_id_for_user($id, $current_user = null)
     {
-        $order['status'] = $order['status'] ?? 'pending';
+        $order = $this->get_by_id($id);
+        $this->check_owner($order, $current_user);
+        return $order;
+    }
+
+    public function add($order, $current_user = null)
+    {
+        if ($current_user !== null && ($current_user['role'] ?? null) !== Roles::ADMIN) {
+            $order['user_id'] = $current_user['id'];
+            $order['status'] = 'pending';
+        } else {
+            $order['status'] = $order['status'] ?? 'pending';
+        }
         return parent::add($order);
     }
 
@@ -40,8 +63,12 @@ class OrderService extends BaseService
      * Poslovno pravilo sa transakcijom (Lab 04 Korak 7):
      * Kreira narudžbu iz korisničke korpe, prebacuje stavke u order_items i prazni korpu.
      */
-    public function checkout_from_cart($user_id, $shipping_address)
+    public function checkout_from_cart($user_id, $shipping_address, $current_user = null)
     {
+        if ($current_user !== null && ($current_user['role'] ?? null) !== Roles::ADMIN) {
+            $user_id = $current_user['id'];
+        }
+
         Validator::integer($user_id, 'user_id', 1);
         Validator::required(['shipping_address' => $shipping_address], ['shipping_address']);
         Validator::length($shipping_address, 'shipping_address', 5, 255);

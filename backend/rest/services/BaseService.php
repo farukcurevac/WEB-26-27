@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../utils/exceptions.php';
 require_once __DIR__ . '/../../utils/Validator.php';
+require_once __DIR__ . '/../../utils/Roles.php';
 
 class BaseService
 {
@@ -45,6 +46,16 @@ class BaseService
     {
         $this->get_by_id($id);
         $this->dao->delete($id);
+    }
+
+    protected function check_owner($entity, $current_user)
+    {
+        if ($current_user === null || ($current_user['role'] ?? null) === Roles::ADMIN) {
+            return;
+        }
+        if ((int) ($entity['user_id'] ?? 0) !== (int) $current_user['id']) {
+            throw new ForbiddenException("You can only access your own " . strtolower($this->entity_name) . "s.");
+        }
     }
 
     protected function validate($entity, $id = null)

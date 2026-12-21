@@ -1,0 +1,27 @@
+<section class="flex-grow-1 py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+            <div>
+                <span class="hero-tag">Korisnički profil</span>
+                <h1 class="fw-bold text-uppercase fs-2 m-0" id="dashboard-welcome">Moje Narudžbe</h1>
+                <p class="text-secondary fs-6 mb-0" id="dashboard-email"></p>
+            </div>
+            <a href="#home" class="btn btn-outline-custom btn-sm">
+                <i class="fa-solid fa-shoe-prints me-1"></i> Nazad u prodavnicu
+            </a>
+        </div>
+
+        <div id="dashboard-loading" class="text-center py-5 d-none">
+            <div class="spinner-border text-danger" role="status"></div>
+            <p class="text-secondary mt-2 small">Učitavanje vaših narudžbi...</p>
+        </div>
+
+        <div id="dashboard-empty" class="card cart-card rounded-4 p-5 text-center d-none">
+            <h2 class="h5 mb-2">Još uvijek nemate nijednu narudžbu</h2>
+            <p class="text-secondary mb-4">Kada zaključite kupovinu u korpi, ovdje ćete moći pratiti status isporuke.</p>
+            <a href="#home" class="btn btn-accent align-self-center px-4">Istraži kolekciju</a>
+        </div>
+
+        <div id="dashboard-orders-list" class="row g-3"></div>
+    </div>
+</section>
